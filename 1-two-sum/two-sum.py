@@ -1,17 +1,13 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int):
         numMap = {}
-        n = len(nums)
 
-        #build hash table
-        for i in range(n):
-            numMap[nums[i]] = i
+        #Passing time
+        for i in range(len(nums)):
+            if (target - nums[i]) in numMap:
+                return [numMap[target-nums[i]],i]
+            else:
+                numMap[nums[i]] = i
         
-        #find complement
-        for i in range(n):
-            complement = target - nums[i]
-
-            if complement in numMap and numMap[complement] != i:
-                return [i, numMap[complement]]
 
         
